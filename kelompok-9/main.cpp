@@ -4,7 +4,6 @@
 
 using namespace std;
 
-// (b) Penambahan data produk
 void tambahProduk()
 {
     int id;
@@ -40,7 +39,6 @@ void tambahProduk()
     cout << "Produk berhasil ditambahkan\n";
 }
 
-// (e) Menghapus data produk tertentu
 void hapusProduk()
 {
     int id;
@@ -54,10 +52,8 @@ void hapusProduk()
         return;
     }
 
-    // 1. Hapus semua relasi yang memuat produk ini (perusahaan tidak ikut terhapus)
     sapuRelasi(nullptr, Q);
 
-    // 2. Lepas produk dari list
     if (headProduk == Q) {
         headProduk = Q->next;
     } else {
@@ -69,7 +65,6 @@ void hapusProduk()
     cout << "Produk berhasil dihapus\n";
 }
 
-// (h) Menampilkan perusahaan yang menghasilkan produk tertentu
 void tampilPerusahaanDariProduk()
 {
     int id;
