@@ -8,18 +8,18 @@ perusahaan* cariPerusahaan(int id) {
         }
         P = P->next;
     }
-    return nullptr
+    return nullptr;
 }
 
 Produk* cariProduk(int id) {
     Produk* Q = headProduk;
     while (Q != nullptr) {
         if (Q->id == id) {
-            return Q
+            return Q;
         }
         Q = Q->next;
     }
-    return nullptr
+    return nullptr;
 }
 
 int hitungRelasi(Perusahaan* P) {
