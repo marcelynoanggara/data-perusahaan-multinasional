@@ -33,6 +33,7 @@
 			<Add option="-fexceptions" />
 		</Compiler>
 		<Unit filename="bantuan.cpp" />
+		<Unit filename="cfi.cpp" />
 		<Unit filename="main.cpp" />
 		<Unit filename="multilist.h" />
 		<Extensions>
