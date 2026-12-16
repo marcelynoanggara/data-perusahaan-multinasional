@@ -8,13 +8,9 @@ Relasi* headRelasi = nullptr;
 void muatDataContoh() {
     insertPerusahaanLast(buatPerusahaan(1, "Toyota", "Jepang", 300));
     insertPerusahaanLast(buatPerusahaan(2, "Samsung", "Korea Selatan", 220));
-    insertPerusahaanLast(buatPerusahaan(3, "Yamaha", "Jepang", 150));
-    insertPerusahaanLast(buatPerusahaan(4, "Allianz", "Jerman", 180));
 
     insertProdukFirst(buatProduk(1, "Mobil", "barang"));
     insertProdukFirst(buatProduk(2, "TV", "barang"));
-    insertProdukFirst(buatProduk(3, "Kamera", "barang"));
-    insertProdukFirst(buatProduk(4, "Asuransi", "jasa"));
 
     insertRelasiLast(buatRelasi(cariPerusahaan(1), cariProduk(1), true));
     insertRelasiLast(buatRelasi(cariPerusahaan(2), cariProduk(2), true));
