@@ -58,3 +58,49 @@ std::string bacaTeks(const std::string& label) {
     std::getline(std::cin, teks);
     return teks;
 }
+
+// Pembuat node dan insert (dipakai semua file).
+
+Perusahaan* buatPerusahaan(int id, string nama, string negara, double omzet) {
+    Perusahaan* baru = new Perusahaan{id, nama, negara, omzet, nullptr, nullptr};
+    return baru;
+}
+
+void insertPerusahaanLast(Perusahaan* p) {
+    // Perusahaan: double linked list, insert last
+    if (headPerusahaan == nullptr) {
+        headPerusahaan = p;
+    } else {
+        Perusahaan* bantu = headPerusahaan;
+        while (bantu->next != nullptr) bantu = bantu->next;
+        bantu->next = p;
+        p->prev = bantu;
+    }
+}
+
+Produk* buatProduk(int id, string nama, string jenis) {
+    Produk* baru = new Produk{id, nama, jenis, nullptr};
+    return baru;
+}
+
+void insertProdukFirst(Produk* q) {
+    // Produk: single linked list, insert first
+    q->next = headProduk;
+    headProduk = q;
+}
+
+Relasi* buatRelasi(Perusahaan* p, Produk* q, bool andalan) {
+    Relasi* baru = new Relasi{p, q, andalan, nullptr};
+    return baru;
+}
+
+void insertRelasiLast(Relasi* r) {
+    // Relasi: single linked list berdiri sendiri, insert last
+    if (headRelasi == nullptr) {
+        headRelasi = r;
+    } else {
+        Relasi* bantu = headRelasi;
+        while (bantu->next != nullptr) bantu = bantu->next;
+        bantu->next = r;
+    }
+}

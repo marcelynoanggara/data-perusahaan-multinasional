@@ -40,7 +40,12 @@ int main() {
         cout << "9. Top 3 perusahaan" << endl;
         cout << "0. Keluar" << endl;
         cout << "Pilihan: ";
-        cin >> pilihan;
+        if (!(cin >> pilihan)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Pilihan tidak valid." << endl;
+            continue;
+        }
 
         switch (pilihan) {
             case 1:
@@ -50,7 +55,7 @@ int main() {
                 tambahProduk();
                 break;
             case 3:
-                tambahRelasi();
+                tentukanRelasi();
                 break;
             case 4:
                 cout << "Masukkan ID Perusahaan yang akan dihapus: ";
@@ -63,7 +68,7 @@ int main() {
                 hapusProduk(id);
                 break;
             case 6:
-                tampilSemuaParent();
+                tampilSemuaPerusahaan();
                 break;
             case 7:
                 tampilChildDariParent();
@@ -72,7 +77,7 @@ int main() {
                 tampilParentDariChild();
                 break;
             case 9:
-                top3Perusahaan();
+                tampilTop3();
                 break;
             case 0:
                 cout << "Keluar dari program." << endl;

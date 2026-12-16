@@ -4,32 +4,6 @@
 
 using namespace std;
 
-// Helper untuk mengalokasikan node Perusahaan baru
-Perusahaan* buatPerusahaan(int id, string nama, string negara, double omzet) {
-    Perusahaan* p = new Perusahaan;
-    p->id = id;
-    p->nama = nama;
-    p->negara = negara;
-    p->omzet = omzet;
-    p->prev = nullptr;
-    p->next = nullptr;
-    return p;
-}
-
-// Helper untuk menyisipkan node Perusahaan di akhir (Doubly Linked List)
-void insertPerusahaanLast(Perusahaan* p) {
-    if (firstPerusahaan == nullptr) {
-        firstPerusahaan = p;
-    } else {
-        Perusahaan* temp = firstPerusahaan;
-        while (temp->next != nullptr) {
-            temp = temp->next;
-        }
-        temp->next = p;
-        p->prev = temp;
-    }
-}
-
 // (a) Menambahkan data perusahaan baru
 void tambahPerusahaan() {
     int id;
@@ -63,12 +37,12 @@ void hapusPerusahaan(int id) {
         return;
     }
 
-    sapuRelasiPerusahaan(p);
+    sapuRelasi(p, nullptr);
 
     if (p->prev != nullptr) {
         p->prev->next = p->next;
     } else {
-        firstPerusahaan = p->next;
+        headPerusahaan = p->next;
     }
 
     if (p->next != nullptr) {
@@ -91,7 +65,7 @@ void tampilChildDariParent() {
         return;
     }
 
-    Relasi* r = firstRelasi;
+    Relasi* r = headRelasi;
     bool adaProduk = false;
     while (r != nullptr) {
         if (r->perusahaan == p) {

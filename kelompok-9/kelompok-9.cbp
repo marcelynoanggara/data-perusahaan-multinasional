@@ -32,6 +32,7 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="adg.cpp" />
 		<Unit filename="bantuan.cpp" />
 		<Unit filename="beh.cpp" />
 		<Unit filename="cfi.cpp" />

@@ -29,7 +29,7 @@ void hapusProduk(int id) {
         return;
     }
 
-    sapuRelasiProduk(q);
+    sapuRelasi(nullptr, q);
 
     if (q == headProduk) {
         headProduk = q->next;
