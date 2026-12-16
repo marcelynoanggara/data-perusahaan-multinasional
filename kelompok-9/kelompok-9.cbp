@@ -34,6 +34,7 @@
 		</Compiler>
 		<Unit filename="bantuan.cpp" />
 		<Unit filename="beh.cpp" />
+		<Unit filename="cfi.cpp" />
 		<Unit filename="main.cpp" />
 		<Unit filename="multilist.h" />
 		<Extensions>
