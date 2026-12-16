@@ -1,95 +1,86 @@
 #include "multilist.h"
-#include <iostream>
-#include <limits>
 
-using namespace std;
+// Definisi variabel global
+Perusahaan* headPerusahaan = nullptr;
+Produk* headProduk = nullptr;
+Relasi* headRelasi = nullptr;
 
-void tambahProduk()
-{
-    int id;
-    string nama, jenis;
+void muatDataContoh() {
+    insertPerusahaanLast(buatPerusahaan(1, "Toyota", "Jepang", 300));
+    insertPerusahaanLast(buatPerusahaan(2, "Samsung", "Korea Selatan", 220));
+    insertPerusahaanLast(buatPerusahaan(3, "Yamaha", "Jepang", 150));
+    insertPerusahaanLast(buatPerusahaan(4, "Allianz", "Jerman", 180));
 
-    cout << "\n--- Tambah Produk ---\n";
-    cout << "ID    : ";
-    if (!(cin >> id)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); return; }
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "Nama  : ";
-    getline(cin, nama);
-    cout << "Jenis : ";
-    getline(cin, jenis);
+    insertProdukFirst(buatProduk(1, "Mobil", "barang"));
+    insertProdukFirst(buatProduk(2, "TV", "barang"));
+    insertProdukFirst(buatProduk(3, "Kamera", "barang"));
+    insertProdukFirst(buatProduk(4, "Asuransi", "jasa"));
 
-    if (cariProduk(id) != nullptr) {
-        cout << "ID sudah digunakan\n";
-        return;
-    }
-
-    Produk* baru = new Produk;
-    baru->id    = id;
-    baru->nama  = nama;
-    baru->jenis = jenis;
-    baru->next  = nullptr;
-
-    if (headProduk == nullptr) {
-        headProduk = baru;
-    } else {
-        Produk* bantu = headProduk;
-        while (bantu->next != nullptr) bantu = bantu->next;
-        bantu->next = baru;
-    }
-    cout << "Produk berhasil ditambahkan\n";
+    insertRelasiLast(buatRelasi(cariPerusahaan(1), cariProduk(1), true));
+    insertRelasiLast(buatRelasi(cariPerusahaan(2), cariProduk(2), true));
+    insertRelasiLast(buatRelasi(cariPerusahaan(2), cariProduk(1), false));
+    insertRelasiLast(buatRelasi(cariPerusahaan(3), cariProduk(3), false));
+    insertRelasiLast(buatRelasi(cariPerusahaan(4), cariProduk(4), true));
 }
 
-void hapusProduk()
-{
-    int id;
-    cout << "\n--- Hapus Produk ---\n";
-    cout << "ID produk yang dihapus: ";
-    if (!(cin >> id)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); return; }
+int main() {
+    muatDataContoh();
 
-    Produk* Q = cariProduk(id);
-    if (Q == nullptr) {
-        cout << "Produk tidak ditemukan\n";
-        return;
-    }
+    int pilihan, id;
+    do {
+        cout << "\n=== MENU DATA PERUSAHAAN MULTINASIONAL ===" << endl;
+        cout << "1. Tambah perusahaan" << endl;
+        cout << "2. Tambah produk" << endl;
+        cout << "3. Tambah relasi" << endl;
+        cout << "4. Hapus perusahaan" << endl;
+        cout << "5. Hapus produk" << endl;
+        cout << "6. Tampil semua perusahaan" << endl;
+        cout << "7. Tampil produk dari satu perusahaan" << endl;
+        cout << "8. Tampil perusahaan dari satu produk" << endl;
+        cout << "9. Top 3 perusahaan" << endl;
+        cout << "0. Keluar" << endl;
+        cout << "Pilihan: ";
+        cin >> pilihan;
 
-    sapuRelasi(nullptr, Q);
-
-    if (headProduk == Q) {
-        headProduk = Q->next;
-    } else {
-        Produk* prev = headProduk;
-        while (prev->next != Q) prev = prev->next;
-        prev->next = Q->next;
-    }
-    delete Q;
-    cout << "Produk berhasil dihapus\n";
-}
-
-void tampilPerusahaanDariProduk()
-{
-    int id;
-    cout << "\n--- Perusahaan Penghasil Produk ---\n";
-    cout << "ID produk: ";
-    if (!(cin >> id)) { cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); return; }
-
-    Produk* Q = cariProduk(id);
-    if (Q == nullptr) {
-        cout << "Produk tidak ditemukan\n";
-        return;
-    }
-
-    cout << "Perusahaan penghasil " << Q->nama << ":\n";
-    bool ada = false;
-    Relasi* R = headRelasi;
-    while (R != nullptr) {
-        if (R->produk == Q) {
-            cout << R->perusahaan->id << ". " << R->perusahaan->nama
-                 << " (" << R->perusahaan->negara << ")";
-            if (R->andalan) cout << " [andalan]";
-            cout << "\n";
-            ada = true;
+        switch (pilihan) {
+            case 1:
+                tambahPerusahaan();
+                break;
+            case 2:
+                tambahProduk();
+                break;
+            case 3:
+                tambahRelasi();
+                break;
+            case 4:
+                cout << "Masukkan ID Perusahaan yang akan dihapus: ";
+                cin >> id;
+                hapusPerusahaan(id);
+                break;
+            case 5:
+                cout << "Masukkan ID Produk yang akan dihapus: ";
+                cin >> id;
+                hapusProduk(id);
+                break;
+            case 6:
+                tampilSemuaParent();
+                break;
+            case 7:
+                tampilChildDariParent();
+                break;
+            case 8:
+                tampilParentDariChild();
+                break;
+            case 9:
+                top3Perusahaan();
+                break;
+            case 0:
+                cout << "Keluar dari program." << endl;
+                break;
+            default:
+                cout << "Pilihan tidak valid." << endl;
         }
-        R = R->next;
-    }
-    if (!ada) cout << "Tidak ada perusahaan yang menghasilkan produk ini\n";
+    } while (pilihan != 0);
+
+    return 0;
 }
