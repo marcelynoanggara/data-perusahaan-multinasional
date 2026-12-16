@@ -1,56 +1,74 @@
 #ifndef MULTILIST_H
 #define MULTILIST_H
+
 #include <iostream>
 #include <string>
 using namespace std;
 
-// List induk 1: Perusahaan (double linked list)
-struct Perusahaan
-{
+// Tugas Besar Struktur Data Kelompok 9 - Kasus 9: Perusahaan x Produk
+// Model 3: list Relasi berdiri sendiri, tiap node Relasi menunjuk
+// perusahaan DAN produk asli (bukan salinan).
+//
+// Skema wajib:
+// - Perusahaan : double linked list (prev + next), insert last
+// - Produk     : single linked list, insert first
+// - Relasi     : single linked list berdiri sendiri, insert last
+
+struct Perusahaan {
     int id;
     string nama;
     string negara;
-    double omzet;
-    Perusahaan *prev;
-    Perusahaan *next;
+    double omzet;               // contoh: miliar USD, data contoh saja
+    Perusahaan* prev;           // double linked list
+    Perusahaan* next;
 };
-// List induk 2: Produk (single linked list)
-struct  Produk
-{
+
+struct Produk {
     int id;
     string nama;
-    string jenis; //barang atau jasa
-    Produk *next;
+    string jenis;               // barang / jasa
+    Produk* next;
 };
-//list relasi
-struct Relasi
-{
-    Perusahaan *perusahan;
-    Produk *produk;
+
+struct Relasi {
+    Perusahaan* perusahaan;     // pointer ke node perusahaan asli
+    Produk* produk;             // pointer ke node produk asli
     bool andalan;
-    Relasi *next;
+    Relasi* next;
 };
-// Head list (didefinisikan sekali di main.cpp)
-extern Perusahaan *firstPerusahaan;
-extern Produk *firstProduk;
-extern Relasi *firstRelasi;
 
-// Fungsi bantuan (bantuan.cpp)
-Perusahaan *caeiPerusahaan(int id);
-Produk *cariProduk(int id);
-int hitungRelasiPerusahaan(Perusahaan *p);
-void sepuhRelasiPerusahaan(Perusahaan *p);
-void sepuhRelasiProduk(Produk *q);
+extern Perusahaan* headPerusahaan;
+extern Produk* headProduk;
+extern Relasi* headRelasi;
 
-//fungsi (a) sampai (b)
-void tambahPerusahaan(); //a
-void tambahProduk(); //b
-void tambahRelasi(); //c
-void hapusPerusahaan(int id); //d
-void hapusProduk(int id); //e
-void tampilSemuaParent(); //f
-void tampilChildDariParent(); //g
-void tampilParentDariChild(); //h
-void top3Perusahaan(); //i
+// bantuan.cpp: cari, hitung, sapu relasi, baca teks
+Perusahaan* cariPerusahaan(int id);
+Produk* cariProduk(int id);
+int hitungRelasi(Perusahaan* P);
+void sapuRelasi(Perusahaan* P, Produk* Q);
+string bacaTeks(const string& label);
+
+// bantuan.cpp: pembuat node dan insert (dipakai semua file)
+Perusahaan* buatPerusahaan(int id, string nama, string negara, double omzet);
+void insertPerusahaanLast(Perusahaan* p);
+Produk* buatProduk(int id, string nama, string jenis);
+void insertProdukFirst(Produk* q);
+Relasi* buatRelasi(Perusahaan* p, Produk* q, bool andalan);
+void insertRelasiLast(Relasi* r);
+
+// adg.cpp
+void tambahPerusahaan();              // (a)
+void hapusPerusahaan(int id);         // (d)
+void tampilChildDariParent();         // (g)
+
+// beh.cpp
+void tambahProduk();                  // (b)
+void hapusProduk(int id);             // (e)
+void tampilParentDariChild();         // (h)
+
+// cfi.cpp
+void tentukanRelasi();                // (c)
+void tampilSemuaPerusahaan();         // (f)
+void tampilTop3();                    // (i)
 
 #endif
